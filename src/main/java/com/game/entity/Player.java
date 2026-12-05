@@ -1,23 +1,31 @@
 package com.game.entity;
 
+import jakarta.persistence.*;
+
 import java.util.Date;
-
-
+@org.hibernate.annotations.NamedQuery(name = "count.Player", query = "select count(*) from Player ")
+@Entity
+@Table(name = "player",schema = "rpg")
 public class Player {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @Column(name = "name", nullable = false, length = 12)
     private String name;
-
+    @Column(name = "title", nullable = false, length = 30)
     private String title;
-
+    @Column(name = "race_id", nullable = false)
+    @Enumerated(EnumType.ORDINAL)
     private Race race;
-
+    @Column(name = "profession_id", nullable = false)
+    @Enumerated(EnumType.ORDINAL)
     private Profession profession;
-
+    @Column(name = "birthday", nullable = false)
+    @Temporal(TemporalType.TIMESTAMP)
     private Date birthday;
-
+    @Column(name = "banned", nullable = false)
     private Boolean banned;
-
+    @Column(name = "level", nullable = false)
     private Integer level;
 
     public Player() {
